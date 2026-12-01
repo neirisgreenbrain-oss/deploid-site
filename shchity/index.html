@@ -190,9 +190,18 @@
   .plan ul{margin:0;padding:14px 0 0 18px;border-top:1px solid var(--rule);font-size:16px}
   .plan li{margin:6px 0}
   .plans-note{margin:24px 0 0;color:var(--graphite);font-size:16px;max-width:860px}
-  .safe-list{margin:20px 0 0;padding:16px 0 0 20px;border-top:1px solid var(--rule);font-size:16px;max-width:860px}
-  .safe-list li{margin:8px 0;color:var(--graphite)}
-  .safe-list b{color:var(--ink)}
+  .compare{margin:28px 0 0;font-size:17px;max-width:860px;background:var(--paper);border-left:6px solid var(--signal);padding:14px 18px}
+  .pay-h{margin:40px 0 0}
+  .pay{margin:14px 0 0;padding:0 0 0 20px;font-size:16.5px;max-width:860px}
+  .pay li{margin:8px 0;color:var(--graphite)}
+  .pay b{color:var(--ink)}
+  .data-list{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;margin:44px 0 0;padding:0}
+  .data-list li{border-top:3px solid var(--ink);padding-top:16px}
+  .data-list h3{font-size:20px;margin-bottom:10px}
+  .data-list p{font-size:16.5px;color:var(--graphite);margin:0}
+  .proof{display:flex;gap:14px;align-items:center;text-decoration:none;margin:0 0 26px;max-width:46ch;font-size:15.5px;line-height:1.4;color:var(--graphite)}
+  .proof b{flex:none;font:700 24px/1.1 var(--display);color:var(--ink);background:var(--signal);padding:6px 10px}
+  .proof span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
   .demo-lead{max-width:760px;margin:0 0 22px}
   .demo-in{margin:0;background:#fff;border:1.5px solid var(--ink);padding:8px}
   .demo-in img{display:block;width:100%;height:auto}
@@ -277,13 +286,16 @@
     .steps li{padding:0 0 34px 64px}
     .steps li::after{top:46px;left:20px;right:auto;bottom:6px;width:2px;height:auto}
     .card{justify-self:start}
+    .data-list{grid-template-columns:1fr 1fr}
   }
   @media (max-width:640px){
-    body{font-size:16px;padding-bottom:76px}
+    body{font-size:17px;padding-bottom:76px}
+    .data-list{grid-template-columns:1fr;gap:22px}
+    .proof b{font-size:20px}
     .wrap{padding:0 18px}
     .top .tel{display:none}
     .top{flex-wrap:wrap;row-gap:12px}
-    .menu{width:100%;gap:18px;font-size:15px}
+    .menu{width:100%;gap:14px;font-size:15px;flex-wrap:wrap}
     .hero{padding:12px 0 60px}
     .hero h1{font-size:40px}
     .hero-visual{justify-self:start}
@@ -332,7 +344,7 @@
       <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" fill="none" stroke="#1D2226" stroke-width="2"/><path d="M15 5v7M15 18v7M15 12l-5 6" stroke="#1D2226" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
       Расчёт ТКП для щитовых производств
     </a>
-    <nav class="menu" aria-label="Разделы"><a href="#demo">Пример</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
+    <nav class="menu" aria-label="Разделы"><a href="#demo">Пример</a><a href="#price">Тарифы</a><a href="#data">Данные</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
     <a class="tel" href="tel:+79139849877">+7 913 984-98-77</a>
   </header>
 </div>
@@ -345,6 +357,7 @@
     <div>
       <h1 id="h1">Ускорю расчёт ТКП <em>минимум</em> вдвое или верну деньги</h1>
       <p class="lead">Присылаете однолинейку как есть, ассистент собирает ТКП по вашему прайсу. Инженеру остаётся проверить и отправить.</p>
+      <a class="proof" href="#demo"><b>82 сек</b><span>собран ТКП на силовой щит из 23 аппаратов. Реальный замер, все позиции совпали со спецификацией проектировщика. Смотреть пример</span></a>
       <div class="actions">
         <a class="btn btn-main" href="mailto:vankov@deploid.ru?subject=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%A2%D0%9A%D0%9F"><svg aria-hidden="true"><use href="#i-mail"/></svg>Прислать схему на почту</a>
         <a class="btn btn-line" href="tel:+79139849877"><svg aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
@@ -481,6 +494,7 @@
         <li><p><b>Тестирую на ваших старых заявках.</b> Сверяем с вашими ТКП и замеряем время до и после.</p></li>
         <li><p><b>Подключаю почту и инженеров к личному кабинету.</b> С этого дня схема пришла, а готовый ТКП уже ждёт проверки.</p></li>
       </ol>
+      <p class="honest"><b>Гарантия.</b> Если на ваших заявках расчёт ТКП не стал минимум вдвое быстрее, возвращаю оплату полностью. Время замеряем вместе, до и после.</p>
     </div>
   </div>
 </section>
@@ -515,11 +529,27 @@
         <ul><li>750 схем в месяц, больше по договорённости</li><li>пользователей без ограничений</li><li>заявки сами приходят с вашей почты</li><li>несколько прайсов, связь с 1С</li></ul>
       </div>
     </div>
-    <p class="plans-note"><b>Внедрение бесплатно на любом тарифе:</b> подключаю ваш прайс с ценами, скидками и наценками и ваш шаблон ТКП. Чем больше тариф, тем дешевле одна схема: от 625 ₽ на Лайте до 180 ₽ на Предприятии при оплате за год. Работаю по договору и счёту.</p>
-    <ul class="safe-list">
-      <li><b>Персональные данные не покидают Россию.</b> ФИО, подписи и телефоны вырезаются из схем у нас, до обработки, в том числе на сканах.</li>
-      <li><b>Соглашение о неразглашении подписываем до того, как вы передадите прайс.</b></li>
-      <li><b>Ваш прайс и наценки никуда не уходят.</b> Цены в ТКП подставляются у нас, по вашему прайсу.</li>
+    <p class="compare"><b>Для сравнения:</b> инженер-расчётчик НКУ стоит 100–200 тыс. ₽ в месяц на руки, плюс налоги (вакансии hh.ru, ноябрь 2026). Лайт стоит 25 000 ₽, а ваш инженер успевает больше заявок без нового найма.</p>
+    <p class="plans-note"><b>Внедрение бесплатно на любом тарифе:</b> подключаю ваш прайс с ценами, скидками и наценками и ваш шаблон ТКП. Чем больше тариф, тем дешевле одна схема: от 625 ₽ на Лайте до 180 ₽ на Предприятии при оплате за год.</p>
+    <h3 class="pay-h" id="pay">Как платить</h3>
+    <ul class="pay">
+      <li><b>Договор и счёт на вашу фирму,</b> оплата безналом. НДС не начисляется.</li>
+      <li><b>Помесячно,</b> предоплата за месяц. Оплата за год выходит на 10–17% дешевле.</li>
+      <li><b>Закрывающие документы:</b> акт и чек.</li>
+      <li><b>Отключиться можно в любой момент:</b> просто не продлеваете следующий месяц. Архив всех схем и ТКП выгружаю вам.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5б. Безопасность данных -->
+<section class="data" id="data" aria-labelledby="h-data">
+  <div class="wrap">
+    <h2 id="h-data">Ваши данные под защитой</h2>
+    <ul class="data-list">
+      <li><h3>Соглашение о неразглашении</h3><p>Подписываем до того, как вы передадите прайс или первую схему.</p></li>
+      <li><h3>Прайс и наценки никуда не уходят</h3><p>Цены в ТКП подставляются на нашей стороне, по вашему прайсу. Никому не передаются.</p></li>
+      <li><h3>Персональные данные не покидают Россию</h3><p>ФИО, подписи и телефоны из штампа вырезаются до обработки схемы, в том числе на сканах.</p></li>
+      <li><h3>Доступ под вашим контролем</h3><p>Видим только то, что нужно для расчёта. Закрыть доступ можно в любой момент.</p></li>
     </ul>
   </div>
 </section>
@@ -558,7 +588,7 @@
       </details>
       <details>
         <summary>Схемы и наценки не должны уйти на сторону</summary>
-        <div class="ans"><p>Соглашение о неразглашении подписываем до того, как вы передадите прайс. Прайс и наценки используются только у нас для подстановки цен и никуда не передаются. Персональные данные (ФИО, подписи, телефоны) вырезаются из схем до обработки и не покидают Россию. Доступ только к тому, что нужно для расчёта, и закрыть его можно в любой момент.</p></div>
+        <div class="ans"><p>Не уйдут. Соглашение о неразглашении подписываем до передачи прайса, прайс и наценки никому не передаются, ФИО из штампов вырезаются до обработки. Подробно в разделе <a href="#data">«Ваши данные под защитой»</a>.</p></div>
       </details>
     </div>
   </div>
