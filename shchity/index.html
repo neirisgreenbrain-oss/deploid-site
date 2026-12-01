@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ТКП по однолинейке в день запроса — ИИ-ассистент для щитового производства</title>
-<meta name="description" content="ИИ-ассистент собирает черновик ТКП по однолинейке и вашему прайсу, вам остаётся проверить. Не станет минимум вдвое быстрее — возвращаю полную стоимость работы.">
+<meta name="description" content="ИИ-ассистент собирает готовый ТКП по однолинейке и вашему прайсу, инженеру остаётся проверить. Внедрение бесплатно, персональные данные не покидают Россию. Не станет минимум вдвое быстрее — возвращаю полную стоимость работы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
@@ -181,7 +181,7 @@
   .honest{font-size:16px;color:var(--graphite);border-left:3px solid var(--ink);padding-left:16px;margin:0}
 
   /* тарифы */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;align-items:start}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;align-items:start}
   .plan{background:var(--paper);border:1.5px solid var(--ink);padding:26px 24px}
   .plan.main{border-top:8px solid var(--signal)}
   .plan .cost{font:700 34px/1.1 var(--display);margin:14px 0 4px;font-variant-numeric:tabular-nums}
@@ -189,7 +189,10 @@
   .plan .year{font-size:15px;color:var(--graphite);margin:0 0 16px}
   .plan ul{margin:0;padding:14px 0 0 18px;border-top:1px solid var(--rule);font-size:16px}
   .plan li{margin:6px 0}
-  .plans-note{margin:24px 0 0;color:var(--graphite);font-size:16px}
+  .plans-note{margin:24px 0 0;color:var(--graphite);font-size:16px;max-width:860px}
+  .safe-list{margin:20px 0 0;padding:16px 0 0 20px;border-top:1px solid var(--rule);font-size:16px;max-width:860px}
+  .safe-list li{margin:8px 0;color:var(--graphite)}
+  .safe-list b{color:var(--ink)}
   .demo-lead{max-width:760px;margin:0 0 22px}
   .demo-in{margin:0;background:#fff;border:1.5px solid var(--ink);padding:8px}
   .demo-in img{display:block;width:100%;height:auto}
@@ -221,7 +224,8 @@
   .lb img{display:block;width:auto;max-width:96vw;height:auto;max-height:96vh;background:#fff}
   .lb-x{position:fixed;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);font:600 26px/1 var(--display);cursor:pointer}
   @media (max-width:640px){.lb img{max-width:none;max-height:none;height:88vh}}
-  @media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}}
+  @media (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.plans{grid-template-columns:1fr;max-width:520px}}
 
   /* возражения */
   .faq{max-width:860px;margin-top:48px}
@@ -401,7 +405,7 @@
     <h2 id="h-pain">Отвечаете раньше конкурентов и забираете больше заказов</h2>
     <div class="pain-grid">
       <ul class="hurts">
-        <li class="loss"><h3>ТКП минимум вдвое быстрее</h3><p>Черновик готов, пока заявка свежая. Ваше КП приходит первым.</p></li>
+        <li class="loss"><h3>ТКП минимум вдвое быстрее</h3><p>ТКП готов, пока заявка свежая. Ваше КП приходит первым.</p></li>
         <li><h3>Рутину берёт ассистент</h3><p>Набивку позиций и поиск цен делает он. Инженеру остаётся проверить.</p></li>
         <li><h3>Считает так, как считаете вы</h3><p>Ваш прайс, скидки, наценка, бренды и шаблон ТКП. Сменить бренд по просьбе заказчика можно без расчёта с нуля.</p></li>
         <li><h3>Схема как есть</h3><p>PDF, скан или фото. Перерисовывать и заполнять ничего не нужно.</p></li>
@@ -440,7 +444,7 @@
     <div class="demo-time" aria-label="Разбор схемы занял 82 секунды"><b>82 секунды</b><span>реальный замер на этой схеме</span></div>
     <figure class="sheet demo-out">
       <div class="sheet-inner">
-        <div class="sheet-cap"><span>Черновик ТКП: щит ЩС-1</span><span>Ред. 1</span></div>
+        <div class="sheet-cap"><span>ТКП: щит ЩС-1</span><span>Ред. 1</span></div>
         <div class="demo-scroll">
         <table class="tkp">
           <thead><tr><th>Позиция</th><th>Кол.</th><th>Цена, ₽</th><th>Сумма, ₽</th></tr></thead>
@@ -470,12 +474,12 @@
   <div class="wrap">
     <div>
       <h2 id="h-me">Как начинаем</h2>
-      <p class="lead">Это не коробочная программа. Я настраиваю расчёт ТКП под ваше производство и отвечаю за результат.</p>
+      <p class="lead">Это не коробочная программа. После оплаты я бесплатно настраиваю расчёт ТКП под ваше производство и отвечаю за результат.</p>
       <ol class="terms">
-        <li><p><b>Подключаю вашу почту.</b> Заявки сами попадают к ассистенту, ставить ничего не нужно.</p></li>
-        <li><p><b>Настраиваю под ваш прайс.</b> Скидки, наценки, любимые бренды и ваш шаблон ТКП.</p></li>
+        <li><p><b>Подписываем соглашение о неразглашении.</b> До того, как вы передадите прайс.</p></li>
+        <li><p><b>Подключаю ваш прайс.</b> Цены, скидки, наценки, любимые бренды и ваш шаблон ТКП.</p></li>
         <li><p><b>Тестирую на ваших старых заявках.</b> Сверяем с вашими ТКП и замеряем время до и после.</p></li>
-        <li><p><b>Подключаю инженеров к личному кабинету.</b> С этого дня схема пришла, а черновик ТКП уже ждёт проверки.</p></li>
+        <li><p><b>Подключаю почту и инженеров к личному кабинету.</b> С этого дня схема пришла, а готовый ТКП уже ждёт проверки.</p></li>
       </ol>
     </div>
   </div>
@@ -486,6 +490,12 @@
   <div class="wrap">
     <h2 id="h-price">Тарифы</h2>
     <div class="plans">
+      <div class="plan">
+        <h3>Лайт</h3>
+        <p class="cost">25 000 ₽<small> / месяц</small></p>
+        <p class="year">20 833 ₽ / месяц при оплате за год</p>
+        <ul><li>40 схем в месяц</li><li>1 пользователь</li><li>схемы загружаете в личном кабинете</li><li>ваш прайс и шаблон ТКП</li></ul>
+      </div>
       <div class="plan">
         <h3>Базовый</h3>
         <p class="cost">45 000 ₽<small> / месяц</small></p>
@@ -500,12 +510,17 @@
       </div>
       <div class="plan">
         <h3>Предприятие</h3>
-        <p class="cost">от 150 000 ₽<small> / месяц</small></p>
-        <p class="year">объём по договору</p>
-        <ul><li>пользователей без ограничений</li><li>работа в вашем закрытом контуре</li><li>связь с 1С</li></ul>
+        <p class="cost">150 000 ₽<small> / месяц</small></p>
+        <p class="year">135 000 ₽ / месяц при оплате за год</p>
+        <ul><li>750 схем в месяц, больше по договорённости</li><li>пользователей без ограничений</li><li>заявки сами приходят с вашей почты</li><li>несколько прайсов, связь с 1С</li></ul>
       </div>
     </div>
-    <p class="plans-note">Внедрение 50 000 ₽, при оплате за год бесплатно. Работаю по договору и счёту.</p>
+    <p class="plans-note"><b>Внедрение бесплатно на любом тарифе:</b> подключаю ваш прайс с ценами, скидками и наценками и ваш шаблон ТКП. Чем больше тариф, тем дешевле одна схема: от 625 ₽ на Лайте до 180 ₽ на Предприятии при оплате за год. Работаю по договору и счёту.</p>
+    <ul class="safe-list">
+      <li><b>Персональные данные не покидают Россию.</b> ФИО, подписи и телефоны вырезаются из схем у нас, до обработки, в том числе на сканах.</li>
+      <li><b>Соглашение о неразглашении подписываем до того, как вы передадите прайс.</b></li>
+      <li><b>Ваш прайс и наценки никуда не уходят.</b> Цены в ТКП подставляются у нас, по вашему прайсу.</li>
+    </ul>
   </div>
 </section>
 
@@ -523,11 +538,11 @@
       </details>
       <details>
         <summary>А если заявок у нас немного?</summary>
-        <div class="ans"><p>Выгода в скорости остаётся: отвечаете в день запроса и чаще выигрываете то, что приходит. А инженер тратит время на сборку и сложные щиты, а не на Excel. Если увижу, что выгоды для вас нет, так и скажу и браться не буду.</p></div>
+        <div class="ans"><p>Для небольших фирм есть тариф Лайт: до 40 схем за 25 000 ₽ в месяц, схемы загружаете в личном кабинете. Выгода в скорости остаётся: отвечаете в день запроса и чаще выигрываете то, что приходит. А инженер тратит время на сборку и сложные щиты, а не на Excel. Если увижу, что выгоды для вас нет, так и скажу и браться не буду.</p></div>
       </details>
       <details>
         <summary>Это нейросеть? Она же ошибается</summary>
-        <div class="ans"><p>Да, схему читает ИИ. Поэтому он не решает и не отправляет сам: артикулы и цены берёт только из вашего прайса, сомнительные места помечает, а ТКП подписывает ваш инженер. Ошибку проще найти в готовом черновике, чем не сделать её, набивая сорок позиций вручную.</p></div>
+        <div class="ans"><p>Да, схему читает ИИ. Поэтому он не решает и не отправляет сам: артикулы и цены берёт только из вашего прайса, сомнительные места помечает, а ТКП подписывает ваш инженер. Ошибку проще найти в готовом ТКП, чем не сделать её, набивая сорок позиций вручную.</p></div>
       </details>
       <details>
         <summary>А ВРУ, ГРЩ и шкафы автоматики?</summary>
@@ -543,7 +558,7 @@
       </details>
       <details>
         <summary>Схемы и наценки не должны уйти на сторону</summary>
-        <div class="ans"><p>До старта подписываем соглашение о неразглашении. Доступ только к тому, что нужно для расчёта, и закрыть его можно в любой момент.</p></div>
+        <div class="ans"><p>Соглашение о неразглашении подписываем до того, как вы передадите прайс. Прайс и наценки используются только у нас для подстановки цен и никуда не передаются. Персональные данные (ФИО, подписи, телефоны) вырезаются из схем до обработки и не покидают Россию. Доступ только к тому, что нужно для расчёта, и закрыть его можно в любой момент.</p></div>
       </details>
     </div>
   </div>
@@ -553,7 +568,7 @@
 <section class="end" id="contact" aria-labelledby="h-end">
   <div class="wrap end-grid">
     <div>
-      <h2 id="h-end">Пришлите одну схему, скажу, сколько займёт черновик</h2>
+      <h2 id="h-end">Пришлите одну схему, скажу, сколько займёт ТКП</h2>
       <p class="lead">Посмотрю вашу однолинейку или опросный лист и честно скажу, получится ли у вас автоматизировать расчёт. Ни к чему не обязывает.</p>
       <div class="actions">
         <a class="btn btn-main" href="mailto:vankov@deploid.ru?subject=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%A2%D0%9A%D0%9F"><svg aria-hidden="true"><use href="#i-mail"/></svg>Прислать схему на почту</a>
