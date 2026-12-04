@@ -306,14 +306,11 @@
     .callout b{font-size:16px}
     .callout::after{width:16px}.callout::before{left:calc(100% + 14px)}
   }
-  @media (max-width:380px){
-    .menu{gap:11px;font-size:14px}
+  @media (max-width:640px){
     .hero{padding:12px 0 60px}
     .hero h1{font-size:40px}
     .hero-visual{justify-self:start}
-    .hero-me{height:330px}
-    .hero-visual .sheet{margin-top:185px}
-    .callout{top:56px;width:104px}
+    .card{justify-self:stretch}
     .lead{font-size:17px}
     .pledge{padding:14px}
     .actions .btn{width:100%;justify-content:center}
@@ -334,6 +331,12 @@
     .dock .btn{justify-content:center;padding:13px 10px;font-size:16px}
     .dock .btn-line{color:#fff;border-color:#fff}
     .dock.on{transform:none}
+  }
+  @media (max-width:380px){
+    .menu{gap:11px;font-size:14px}
+    .hero-me{height:330px}
+    .hero-visual .sheet{margin-top:185px}
+    .callout{top:56px;width:104px}
   }
 </style>
 </head>
