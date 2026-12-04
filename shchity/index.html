@@ -299,16 +299,21 @@
     .menu{width:100%;gap:14px;font-size:15px;flex-wrap:wrap}
     .mark img{height:56px}
   }
+  @media (max-width:640px){
+    .hero-me{height:360px;right:-10px}
+    .hero-visual .sheet{margin-top:200px;width:90%}
+    .callout{top:62px;width:118px;font-size:12.5px}
+    .callout b{font-size:16px}
+    .callout::after{width:16px}.callout::before{left:calc(100% + 14px)}
+  }
   @media (max-width:380px){
     .menu{gap:11px;font-size:14px}
     .hero{padding:12px 0 60px}
     .hero h1{font-size:40px}
     .hero-visual{justify-self:start}
-    .hero-me{height:380px;right:-10px}
-    .hero-visual .sheet{margin-top:205px;width:90%}
-    .callout{top:58px;width:140px;font-size:13px}
-    .callout b{font-size:17px}
-    .callout::after{width:18px}.callout::before{left:calc(100% + 16px)}
+    .hero-me{height:330px}
+    .hero-visual .sheet{margin-top:185px}
+    .callout{top:56px;width:104px}
     .lead{font-size:17px}
     .pledge{padding:14px}
     .actions .btn{width:100%;justify-content:center}
