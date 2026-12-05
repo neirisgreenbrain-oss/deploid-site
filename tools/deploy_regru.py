@@ -7,7 +7,7 @@ FTP (порт 21) с ВМ закрыт, поэтому архив едет на 
 """
 import subprocess, sys, zipfile
 
-SKIP = {'CNAME', 'README.md', 'CLAUDE.local.md'}
+SKIP = {'CNAME', 'README.md', 'CLAUDE.local.md', '.gitignore'}
 files = [f for f in subprocess.check_output(['git', 'ls-files'], text=True).split()
          if f not in SKIP and not f.startswith(('tools/', '.github/'))]
 with zipfile.ZipFile('site.zip', 'w', zipfile.ZIP_DEFLATED) as z:
