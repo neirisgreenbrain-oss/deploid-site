@@ -219,6 +219,16 @@
   .tkp tr.total td:first-child{text-align:left}
   .demo-note{font:500 13px/1.3 var(--display);color:var(--graphite);margin:8px 0 14px}
   .demo-check{max-width:760px;margin:22px auto 0}
+  .demo-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+  .demo-tab{appearance:none;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:12px 18px;font:600 16px/1.2 var(--display);cursor:pointer;text-align:left;transition:background .15s,color .15s}
+  .demo-tab small{display:block;font:500 13px/1.25 var(--body);color:var(--graphite);margin-top:3px}
+  .demo-tab:hover{background:#EAECE6}
+  .demo-tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--signal)}
+  .demo-tab[aria-selected="true"] small{color:#C9CDC9}
+  .demo-panel[hidden]{display:none}
+  .demo-dl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px auto 0;max-width:760px}
+  .demo-dl .btn{padding:13px 18px;font-size:15.5px}
+  .tkp .art{font-family:var(--display);color:var(--graphite);white-space:nowrap}
   .menu{display:flex;gap:22px;font:500 15px/1 var(--display)}
   .menu a{text-decoration:none;color:var(--graphite);padding:4px 0;border-bottom:1px solid transparent}
   .menu a:hover{color:var(--ink);border-color:var(--ink)}
@@ -348,6 +358,7 @@
   <symbol id="i-max" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.5 2 2 6 2 11c0 2.6 1.2 5 3.2 6.6L4.5 22l4.2-2.3c1 .3 2.1.4 3.3.4 5.5 0 10-4 10-9S17.5 2 12 2zm-4.6 12.2V7.8h1.5l3.1 3.7 3.1-3.7h1.5v6.4h-1.7v-3.8l-2.9 3.4-2.9-3.4v3.8z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
   <symbol id="i-person" viewBox="0 0 100 110"><circle cx="50" cy="34" r="20" fill="currentColor"/><path d="M8 110c0-26 19-42 42-42s42 16 42 42z" fill="currentColor"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 19a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1z"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -368,7 +379,7 @@
     <div>
       <h1 id="h1">Ускорю расчёт ТКП <em>минимум</em> вдвое или откажусь от заказа</h1>
       <p class="lead">Присылаете однолинейку как есть, ИИ-ассистент собирает ТКП по вашему прайсу. Инженеру остаётся проверить и отправить. Первую схему считаю бесплатно: если на ней не выйдет минимум вдвое быстрее, сам откажусь от заказа.</p>
-      <a class="proof" href="#demo"><b>82 сек</b><span>собран ТКП на силовой щит из 23 аппаратов. Реальный замер, все позиции совпали со спецификацией проектировщика. Смотреть пример</span></a>
+      <a class="proof" href="#demo"><b>3,5 мин</b><span>собраны спецификация и заказ IEK + Chint на 8 щитов (100 аппаратов). Ниже два реальных проекта — можно скачать исходник и готовый Excel</span></a>
       <div class="actions">
         <a class="btn btn-main" href="mailto:vankov@deploid.ru?subject=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%A2%D0%9A%D0%9F"><svg aria-hidden="true"><use href="#i-mail"/></svg>Прислать схему на почту</a>
         <a class="btn btn-line" href="tel:+79139849877"><svg aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
@@ -449,48 +460,104 @@
     <h2 id="h-how">Инженер проверяет, а не набирает</h2>
     <ol class="steps">
       <li><h3>Схема приходит на вашу почту</h3><p>Как и сейчас, от проектировщика, монтажника или заказчика. ИИ-ассистент забирает её сам.</p></li>
-      <li><h3>ИИ-ассистент разбирает схему</h3><p>Аппараты, номиналы, кабели. Цены только из вашего прайса. Что не прочиталось, помечает красным, а не придумывает. Это исключение: в последней реальной заявке на 69 аппаратов красных мест не было.</p></li>
-      <li><h3>Инженеру приходит готовый ТКП</h3><p>Уведомление в личном кабинете, ТКП в вашем шаблоне.</p></li>
-      <li class="human"><h3>Проверил и нажал «Утвердить»</h3><p>ТКП сам уходит заказчику. Открывать почту не нужно.</p></li>
+      <li><h3>ИИ-ассистент разбирает схему</h3><p>Аппараты, номиналы, кабели. Артикулы и цены берёт из вашего прайса. Что не прочиталось, помечает красным, а не придумывает — в примерах ниже 100% обозначений сошлись с текстом чертежа.</p></li>
+      <li><h3>Инженеру приходит готовый Excel</h3><p>В письме сразу спецификация, листы заказа по нужным брендам и лист сверки с красными пометками.</p></li>
+      <li class="human"><h3>Проверил спорные строки и отправил</h3><p>Инженер смотрит только выделенные строки и отправляет готовый ТКП заказчику.</p></li>
     </ol>
-    <p class="how-note">Не хотите подключать свою почту, дам отдельный адрес для схем, подрядчики будут слать туда. Или загружайте схемы в личный кабинет. Все схемы и ТКП хранятся в кабинете, а если отключитесь, выгружу вам архив целиком.</p>
+    <p class="how-note">Не хотите подключать свою почту — дам отдельный адрес для схем, отправляйте туда сами или через менеджеров. Готовый Excel приходит в ответном письме в вашем шаблоне.</p>
   </div>
 </section>
 
-<!-- 3б. Демо на реальной схеме -->
+<!-- 3б. Демо на реальных схемах -->
 <section class="demo" id="demo" aria-labelledby="h-demo">
   <div class="wrap">
-    <h2 id="h-demo">Пример на реальной схеме</h2>
-    <p class="demo-lead">Силовой щит ЩС-1 цеха в Санкт-Петербурге из открытого проекта: ввод 100&nbsp;А, 18 линий и 4 резерва. Штамп с фамилиями проектировщиков скрыт.</p>
-    <figure class="demo-in">
-      <a href="demo-shema-big.png" class="zoom" data-zoom><img src="demo-shema.png" alt="Однолинейная схема щита ЩС-1: вводной автомат 100 А и 22 отходящие линии" width="1600" height="598" loading="lazy"></a>
-      <figcaption>Схема как пришла: скан PDF. Нажмите, чтобы увеличить</figcaption>
-    </figure>
-    <div class="demo-time" aria-label="Разбор схемы занял 82 секунды"><b>82 секунды</b><span>реальный замер на этой схеме</span></div>
-    <figure class="sheet demo-out">
-      <div class="sheet-inner">
-        <div class="sheet-cap"><span>ТКП: щит ЩС-1</span><span>Ред. 1</span></div>
-        <div class="demo-scroll">
-        <table class="tkp">
-          <thead><tr><th>Позиция</th><th>Кол.</th><th>Цена, ₽</th><th>Сумма, ₽</th></tr></thead>
-          <tbody>
-            <tr><td>Выключатель вводной 3P 100&nbsp;А, ABB XT1B 160</td><td>1</td><td>28&nbsp;000</td><td>28&nbsp;000</td></tr>
-            <tr><td>Выключатель 3P C50, ABB S203</td><td>3</td><td>6&nbsp;900</td><td>20&nbsp;700</td></tr>
-            <tr><td>Выключатель 3P C40, ABB S203</td><td>1</td><td>5&nbsp;600</td><td>5&nbsp;600</td></tr>
-            <tr><td>Выключатель 3P C32, ABB S203</td><td>2</td><td>4&nbsp;900</td><td>9&nbsp;800</td></tr>
-            <tr><td>Выключатель 3P C25, ABB S203 (2 из них резерв)</td><td>11</td><td>4&nbsp;700</td><td>51&nbsp;700</td></tr>
-            <tr><td>Выключатель 1P C25, ABB S201 (2 из них резерв)</td><td>3</td><td>1&nbsp;300</td><td>3&nbsp;900</td></tr>
-            <tr><td>Выключатель 1P C16, ABB S201</td><td>1</td><td>1&nbsp;200</td><td>1&nbsp;200</td></tr>
-            <tr><td>Дифавтомат 1P+N C16 30&nbsp;мА, ABB DS941</td><td>1</td><td>6&nbsp;200</td><td>6&nbsp;200</td></tr>
-            <tr class="doubt"><td>Корпус щита: на схеме не указан, подберите</td><td>1</td><td>?</td><td>?</td></tr>
-            <tr class="total"><td colspan="3">Итого аппаратура, без корпуса</td><td>127&nbsp;100</td></tr>
-          </tbody>
-        </table>
+    <h2 id="h-demo">Примеры работы на реальных схемах</h2>
+    <p class="demo-lead">Два открытых проекта из интернета — не клиентские файлы. Переключайте вкладки, открывайте чертежи крупно и скачивайте и исходный PDF, и готовый Excel прямо из конвейера.</p>
+
+    <div class="demo-tabs" role="tablist" aria-label="Выбор примера расчёта">
+      <button class="demo-tab" type="button" role="tab" id="tab-samolet" aria-selected="true" aria-controls="panel-samolet">
+        ЖК «Самолёт» — ВРУ + АВР 400&nbsp;А
+        <small>4 плотных листа · 194 аппарата · 7 мин 13 сек</small>
+      </button>
+      <button class="demo-tab" type="button" role="tab" id="tab-mossport" aria-selected="false" aria-controls="panel-mossport">
+        Москомспорт — 8 щитов спорткомплекса
+        <small>8 листов · 100 аппаратов · 3 мин 29 сек</small>
+      </button>
+    </div>
+
+    <!-- Вкладка 1: ЖК Самолёт -->
+    <div class="demo-panel" id="panel-samolet" role="tabpanel" aria-labelledby="tab-samolet">
+      <p class="demo-lead">Открытый тендерный проект жилого комплекса (ВРУ с АВР 400&nbsp;А, панели 1РП3, 1РП4, 1РП7, щиты ИТП, насосной и ЩЛС). Включает нестандартный широкий лист формата 2102×594&nbsp;мм. Штампы скрыты автоматически перед разбором.</p>
+      <figure class="demo-in">
+        <a href="demo/samolet-big.png" class="zoom" data-zoom><img src="demo/samolet-preview.png" alt="Однолинейная схема ВРУ с АВР 400 А жилого комплекса (лист 1 из 4)" width="1800" height="509" loading="lazy"></a>
+        <figcaption>Лист 1 из 4: ВРУ + АВР 400 А (2102×594 мм). Нажмите, чтобы увеличить</figcaption>
+      </figure>
+      <div class="demo-time" aria-label="Разбор 4 листов занял 7 минут 13 секунд"><b>7 мин 13 сек</b><span>реальный замер на 4 листах (194 аппарата, 2 бренда)</span></div>
+      <figure class="sheet demo-out">
+        <div class="sheet-inner">
+          <div class="sheet-cap"><span>Фрагмент листа «Заказ IEK» (всего 86 позиций)</span><span>В файле: IEK + Chint</span></div>
+          <div class="demo-scroll">
+          <table class="tkp">
+            <thead><tr><th>Позиция (IEK)</th><th>Артикул</th><th>Кол.</th></tr></thead>
+            <tbody>
+              <tr><td>Выключатель ВА47-60M 1P C10 6кА</td><td class="art">MVA31-1-010-C</td><td>27</td></tr>
+              <tr><td>Выключатель ВА47-60M 1P C16 6кА</td><td class="art">MVA31-1-016-C</td><td>17</td></tr>
+              <tr><td>Дифавтомат АВДТ32 1P+N C16 30мА AC</td><td class="art">KA-VD10-1-016-C-030-AC-1</td><td>9</td></tr>
+              <tr><td>Выключатель ВА47-60M 3P C40 6кА</td><td class="art">MVA31-3-040-C</td><td>8</td></tr>
+              <tr><td>Выключатель ВА47-60M 3P D16 6кА</td><td class="art">MVA31-3-016-D</td><td>6</td></tr>
+              <tr><td>Выключатель ВА47-150 3P C125 15кА</td><td class="art">MVA50-3-125-C</td><td>4</td></tr>
+              <tr><td>Выключатель ВА47-100 3P C80 10кА</td><td class="art">MVA40-3-080-C</td><td>3</td></tr>
+              <tr class="doubt"><td>Счётчик НАРТИС-300.153RA — нет в каталоге IEK, проверить</td><td class="art">проверить</td><td>8</td></tr>
+              <tr class="total"><td colspan="2">Всего в файле: 86 позиций IEK + 87 позиций Chint</td><td>194 апп.</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="demo-note">В Excel 5 листов: Заказ IEK, Заказ Chint, Спецификация, Сверка со схемой и Сводка. Под вас подставляются ваши цены, скидки и шаблон ТКП.</p>
         </div>
-        <p class="demo-note">Цены условные, из демо-прайса. У вас будут ваши цены, наценка и работы.</p>
+      </figure>
+      <div class="demo-dl">
+        <a class="btn btn-main" href="demo/samolet-vru-avr-raschet.xlsx" download="ЖК_Самолет_ВРУ_АВР_расчет_IEK_Chint.xlsx"><svg aria-hidden="true"><use href="#i-dl"/></svg>Скачать готовый Excel (52&nbsp;КБ)</a>
+        <a class="btn btn-line" href="demo/samolet-vru-avr-ishodnik.pdf" download="ЖК_Самолет_ВРУ_АВР_исходник.pdf"><svg aria-hidden="true"><use href="#i-dl"/></svg>Скачать исходный PDF (967&nbsp;КБ)</a>
       </div>
-    </figure>
-    <p class="demo-check"><b>Проверили:</b> в том же проекте есть спецификация проектировщика. Все 23 аппарата совпали с ней по типу, полюсам, номиналу и количеству. Красным помечено одно место на весь проект: корпуса на схеме нет, поэтому ИИ-ассистент его не выдумал.</p>
+      <p class="demo-check"><b>Проверили:</b> сверка с текстом чертежа нашла 102 из 102 обозначений (100%). На схеме у части контакторов не указан номинальный ток, а у 17 автоматов — характеристика B/C/D: конвейер не стал выдумывать, а пометил 18 мест красным и вынес предупреждение в Сводку.</p>
+    </div>
+
+    <!-- Вкладка 2: Москомспорт -->
+    <div class="demo-panel" id="panel-mossport" role="tabpanel" aria-labelledby="tab-mossport" hidden>
+      <p class="demo-lead">Открытый проект капремонта спорткомплекса с бассейном (Москва, ул. Щорса): 8 щитов — ЩО0-1, ЩО1-1, ЩО2-1, ЩАО1-1, ЩАО2-1, ЩС1-1, ЩС2-1 и щит венткамеры ЩВК. Штампы скрыты автоматически перед разбором.</p>
+      <figure class="demo-in">
+        <a href="demo/mossport-big.png" class="zoom" data-zoom><img src="demo/mossport-preview.png" alt="Однолинейная схема щита венткамеры ЩВК спорткомплекса (лист 6 из 8)" width="1786" height="842" loading="lazy"></a>
+        <figcaption>Лист 6 из 8: щит венткамеры ЩВК. Нажмите, чтобы увеличить</figcaption>
+      </figure>
+      <div class="demo-time" aria-label="Разбор 8 листов занял 3 минуты 29 секунд"><b>3 мин 29 сек</b><span>реальный замер на 8 листах (100 аппаратов, 2 бренда)</span></div>
+      <figure class="sheet demo-out">
+        <div class="sheet-inner">
+          <div class="sheet-cap"><span>Фрагмент листа «Заказ IEK» (всего 31 позиция)</span><span>В файле: IEK + Chint</span></div>
+          <div class="demo-scroll">
+          <table class="tkp">
+            <thead><tr><th>Позиция (IEK)</th><th>Артикул</th><th>Кол.</th></tr></thead>
+            <tbody>
+              <tr><td>Выключатель ВА47-60M 1P B10 6кА</td><td class="art">MVA31-1-010-B</td><td>40</td></tr>
+              <tr><td>Дифавтомат АВДТ32 1P+N C16 30мА AC</td><td class="art">KA-VD10-1-016-C-030-AC-1</td><td>27</td></tr>
+              <tr><td>Выключатель ВА47-60M 1P C10 6кА</td><td class="art">MVA31-1-010-C</td><td>15</td></tr>
+              <tr><td>Выключатель ВА47-60M 3P C16 6кА</td><td class="art">MVA31-3-016-C</td><td>4</td></tr>
+              <tr><td>Выключатель ВА47-60M 1P C16 6кА</td><td class="art">MVA31-1-016-C</td><td>2</td></tr>
+              <tr><td>Выключатель ВА47-60M 3P C63 6кА</td><td class="art">MVA31-3-063-C</td><td>1</td></tr>
+              <tr><td>Выключатель ВА47-60M 1P C32 6кА</td><td class="art">MVA31-1-032-C</td><td>1</td></tr>
+              <tr class="doubt"><td>Позиции без артикула в каталоге (3 из 31) — проверить</td><td class="art">проверить</td><td>3</td></tr>
+              <tr class="total"><td colspan="2">Всего в файле: 31 позиция IEK + 31 позиция Chint</td><td>100 апп.</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="demo-note">В Excel 5 листов: Заказ IEK, Заказ Chint, Спецификация, Сверка со схемой и Сводка. Под вас подставляются ваши цены, скидки и шаблон ТКП.</p>
+        </div>
+      </figure>
+      <div class="demo-dl">
+        <a class="btn btn-main" href="demo/mossport-shchity-raschet.xlsx" download="Москомспорт_8_щитов_расчет_IEK_Chint.xlsx"><svg aria-hidden="true"><use href="#i-dl"/></svg>Скачать готовый Excel (26&nbsp;КБ)</a>
+        <a class="btn btn-line" href="demo/mossport-shchity-ishodnik.pdf" download="Москомспорт_8_щитов_исходник.pdf"><svg aria-hidden="true"><use href="#i-dl"/></svg>Скачать исходный PDF (236&nbsp;КБ)</a>
+      </div>
+      <p class="demo-check"><b>Проверили:</b> сверка с текстом чертежа нашла 91 из 91 обозначений (100%). В заказе IEK из 31 позиции проверить инженеру нужно только 3, остальное уже разложено с артикулами по всем 8 щитам.</p>
+    </div>
   </div>
 </section>
 
@@ -504,7 +571,7 @@
         <li><p><b>Подписываем соглашение о неразглашении.</b> До того, как вы передадите прайс.</p></li>
         <li><p><b>Подключаю ваш прайс.</b> Цены, скидки, наценки, любимые бренды и ваш шаблон ТКП.</p></li>
         <li><p><b>Тестирую на ваших старых заявках.</b> Сверяем с вашими ТКП и замеряем время до и после.</p></li>
-        <li><p><b>Подключаю почту и инженеров к личному кабинету.</b> С этого дня схема пришла, а готовый ТКП уже ждёт проверки.</p></li>
+        <li><p><b>Подключаю почту и настраиваю автоприём заявок.</b> С этого дня схема пришла, а готовый Excel уже ждёт проверки инженера.</p></li>
       </ol>
       <p class="honest"><b>Без риска.</b> Первую схему считаю бесплатно, до всякой оплаты. Не выйдет минимум вдвое быстрее, сам откажусь от заказа. Дальше платите помесячно и отключаетесь в любой момент: просто не продлеваете следующий месяц.</p>
     </div>
@@ -520,7 +587,7 @@
         <h3>Лайт</h3>
         <p class="cost">25 000 ₽<small> / месяц</small></p>
         <p class="year">20 833 ₽ / месяц при оплате за год</p>
-        <ul><li>60 листов схем в месяц</li><li>1 пользователь</li><li>схемы загружаете в личном кабинете</li><li>ваш прайс и шаблон ТКП</li><li>сверх лимита — 500 ₽ за лист</li></ul>
+        <ul><li>60 листов схем в месяц</li><li>1 пользователь</li><li>схемы отправляете на выделенный адрес почты</li><li>ваш прайс и шаблон ТКП</li><li>сверх лимита — 500 ₽ за лист</li></ul>
       </div>
       <div class="plan">
         <h3>Базовый</h3>
@@ -580,7 +647,7 @@
       </details>
       <details>
         <summary>А если заявок у нас немного?</summary>
-        <div class="ans"><p>Для небольших фирм есть тариф Лайт: до 60 листов схем за 25 000 ₽ в месяц, схемы загружаете в личном кабинете. Выгода в скорости остаётся: отвечаете в день запроса и чаще выигрываете то, что приходит. А инженер тратит время на сборку и сложные щиты, а не на Excel. Если увижу, что выгоды для вас нет, так и скажу и браться не буду.</p></div>
+        <div class="ans"><p>Для небольших фирм есть тариф Лайт: до 60 листов схем за 25 000 ₽ в месяц, схемы отправляете на выделенный адрес почты. Выгода в скорости остаётся: отвечаете в день запроса и чаще выигрываете то, что приходит. А инженер тратит время на сборку и сложные щиты, а не на Excel. Если увижу, что выгоды для вас нет, так и скажу и браться не буду.</p></div>
       </details>
       <details>
         <summary>Это нейросеть? Она же ошибается</summary>
@@ -588,7 +655,7 @@
       </details>
       <details>
         <summary>Мы пробовали DeepSeek и ChatGPT, там всё в красных ошибках</summary>
-        <div class="ans"><p>У ИИ-ассистента красное как раз исключение: в последней реальной заявке на 69 аппаратов не было ни одного красного места, в примере выше одно. Остальная спецификация готова и сверена с вашим прайсом. Инженер проверяет пару спорных строк, а не каждую. Проще всего сравнить на деле: пришлите ту же схему, что давали DeepSeek, посчитаю бесплатно.</p></div>
+        <div class="ans"><p>У ИИ-ассистента красное как раз исключение: в примере Москомспорта выше из 31 позиции заказа IEK проверить нужно только 3, а все 91 обозначение чертежа нашлись без потерь. Инженер проверяет пару спорных строк, а не каждую. Проще всего сравнить на деле: пришлите ту же схему, что давали DeepSeek, посчитаю бесплатно.</p></div>
       </details>
       <details>
         <summary>А ВРУ, ГРЩ и шкафы автоматики?</summary>
@@ -663,6 +730,9 @@
 (function(){var d=document.getElementById('lb');if(!d||!d.showModal)return;var im=d.querySelector('img');
 document.querySelectorAll('[data-zoom]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();im.src=a.getAttribute('href');im.alt=a.querySelector('img').alt;d.showModal();});});
 d.addEventListener('click',function(){d.close();});})();
+(function(){var tabs=document.querySelectorAll('.demo-tab');tabs.forEach(function(btn){btn.addEventListener('click',function(){
+tabs.forEach(function(b){var on=b===btn;b.setAttribute('aria-selected',on?'true':'false');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=!on;});
+});});})();
 </script>
 </body>
 </html>
